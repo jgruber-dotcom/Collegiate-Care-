@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Collegiate Care - UMD Booking Portal</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+</head>
+<body class="bg-white text-gray-800">
+  <header class="bg-red-700 text-white p-4">
+    <div class="max-w-7xl mx-auto flex justify-between items-center">
+      <h1 class="text-xl font-bold">Collegiate Care</h1>
+      <nav>
+        <a href="index.html" class="mr-4 hover:underline">Home</a>
+        <a href="mission.html" class="hover:underline">Our Mission</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-3xl mx-auto mt-10 p-6 bg-gray-50 rounded-xl shadow">
+    <h2 class="text-2xl font-bold mb-6 text-red-700">Book a Healthcare Appointment</h2>
+    <form id="bookingForm" class="space-y-4">
+      <div>
+        <label class="block text-sm font-medium">What kind of care do you need?</label>
+        <input type="text" id="careType" class="w-full border border-gray-300 p-2 rounded" required>
+      </div>
+      <div>
+        <label class="block text-sm font-medium">How soon do you want to be seen?</label>
+        <select id="urgency" class="w-full border border-gray-300 p-2 rounded">
+          <option value="same-day">Same Day</option>
+          <option value="1-3 days">1-3 Days</option>
+          <option value="5+ days">5+ Days</option>
+        </select>
+      </div>
+      <div>
+        <label class="block text-sm font-medium">In-person or Telehealth?</label>
+        <select id="preference" class="w-full border border-gray-300 p-2 rounded">
+          <option value="in-person">In-person</option>
+          <option value="telehealth">Telehealth</option>
+        </select>
+      </div>
+      <button type="submit" class="bg-red-700 text-white px-4 py-2 rounded hover:bg-red-800">Find Options</button>
+    </form>
+
+    <div id="results" class="mt-6 hidden bg-white border border-gray-200 p-4 rounded-lg"></div>
+  </main>
+
+  <script>
+    const form = document.getElementById('bookingForm');
+    const results = document.getElementById('results');
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      const careType = document.getElementById('careType').value;
+      const urgency = document.getElementById('urgency').value;
+      const preference = document.getElementById('preference').value;
+
+      let options = '<h3 class="text-lg font-semibold mb-2">Your Care Options:</h3>';
+      options += '<ul class="list-disc list-inside space-y-2">';
+
+      if (urgency === 'same-day') {
+        options += '<li><strong>PatientFirst:</strong> $50, same day, 1.8 mile drive</li>';
+        options += '<li><strong>Telehealth Option:</strong> $25, same day</li>';
+      }
+      if (urgency === '5+ days') {
+        options += '<li><strong>UMD Health Center:</strong> Avg. 5-day wait</li>';
+      }
+
+      options += '</ul><p class="mt-4 text-green-700 font-bold">Your booking is confirmed (simulated)!</p>';
+
+      results.innerHTML = options;
+      results.classList.remove('hidden');
+    });
+  </script>
+</body>
+</html>
