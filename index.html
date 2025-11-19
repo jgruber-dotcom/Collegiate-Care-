@@ -9,7 +9,10 @@
 <body class="bg-white text-gray-800">
   <header class="bg-red-700 text-white p-4">
     <div class="max-w-7xl mx-auto flex justify-between items-center">
-      <h1 class="text-xl font-bold">Collegiate Care</h1>
+      <div class="flex items-center space-x-2">
+        <img src="https://upload.wikimedia.org/wikipedia/en/thumb/0/02/University_of_Maryland_seal.svg/1200px-University_of_Maryland_seal.svg.png" alt="UMD Logo" class="w-10 h-10">
+        <h1 class="text-xl font-bold">Collegiate Care</h1>
+      </div>
       <nav>
         <a href="index.html" class="mr-4 hover:underline">Home</a>
         <a href="mission.html" class="hover:underline">Our Mission</a>
@@ -18,10 +21,18 @@
   </header>
 
   <main class="max-w-3xl mx-auto mt-10 p-6 bg-gray-50 rounded-xl shadow">
+    <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1" alt="People Smiling" class="rounded-xl mb-6 w-full object-cover h-60">
     <h2 class="text-2xl font-bold mb-6 text-red-700">Book a Healthcare Appointment</h2>
     <form id="bookingForm" class="space-y-4">
       <div>
-        <label class="block text-sm font-medium">What kind of care do you need?</label>
+        <label class="block text-sm font-medium">Do you live on or off campus?</label>
+        <select id="residence" class="w-full border border-gray-300 p-2 rounded">
+          <option value="on-campus">On-campus</option>
+          <option value="off-campus">Off-campus</option>
+        </select>
+      </div>
+      <div>
+        <label class="block text-sm font-medium">Describe your ailment or what you want to be seen for:</label>
         <input type="text" id="careType" class="w-full border border-gray-300 p-2 rounded" required>
       </div>
       <div>
